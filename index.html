@@ -3,370 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 과학 논문 읽기</title>
+<title>커피 종류와 맛</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-/* VOICE: 차분한 과학 잡지 특집. 논문의 주장을 쉬운 말로, 숫자는 정확하게.
-   IDEA: 학술지 특집호. 표지 사진 한 장, 이어서 논문 한 편당 한 펼침면.
-   PICTURE: 첫 화면은 JWST 사진을 가득 채운 표지. 각 펼침면에 사진 또는 원리 도해.
-   COLOUR and TYPE: 흰 종이와 검은 글씨, 강조색은 코발트 하나. 밤 모드는 먹색 바탕. 제목 Noto Serif KR, 본문 IBM Plex Sans KR.
-   LAYOUT: 표지 → 목차 줄 → 논문 4편(그림과 글 2단, 600px 미만은 1단) → 출처와 이미지 저작권. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#e9eaee);--soft:light-dark(#5a5f6b,#a3a8b4);--line:light-dark(#e3e4e8,#262a33);--panel:light-dark(#f4f5f7,#171a21);--ac:light-dark(#2343d6,#8ea2ff)}
+/* VOICE: 동네 로스터리의 친절한 안내판. 짧고 따뜻하게, 정보는 정확하게.
+   IDEA: 카페 메뉴판. 음료마다 잔 속 구성 비율 띠와 맛 점수가 붙어 있다.
+   PICTURE: 첫 화면은 볶은 원두 사진을 가득. 음료 카드마다 실제 사진과 잔 구성 띠.
+   COLOUR and TYPE: 흰 바탕, 에스프레소 갈색 띠, 크레마색 강조 하나. 밤 모드는 진한 커피색. Noto Sans KR 한 가족.
+   LAYOUT: 상단 메뉴 → 표지 → 커피 종류(필터+카드) → 맛의 특징(표) → 원산지 → 로스팅 → 이미지 출처. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110e);--ink:light-dark(#21170f,#f1e9e1);--soft:light-dark(#6e6259,#b5a79b);--line:light-dark(#ebe4dd,#2e2520);--panel:light-dark(#f7f3ef,#1f1814);--brew:#2b1a12;--crema:light-dark(#b5651d,#e0a15e);
+  --c-esp:#3b2416;--c-water:#8fb3c9;--c-milk:#efe2cf;--c-foam:#fbf7f1;--c-choc:#6b3a24;--c-ice:#cfe3ec}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
-a{color:var(--ac)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--crema)}
+img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}.scroll a{flex:none}
+.sec-h{display:flex;align-items:center;gap:12px;font-size:clamp(28px,3.6vw,40px);font-weight:900;margin-bottom:10px}
+.sec-h i{color:var(--crema);font-size:.8em}
+.sec-p{color:var(--soft);max-width:62ch;margin:0 0 28px}
+
+/* 메뉴 */
+.topbar{position:sticky;top:0;z-index:20;background:var(--brew);color:#f1e9e1}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(5vw,16px);min-height:64px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:#fff;text-decoration:none}
+.brand i{color:#e0a15e}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;color:#e9ddd1;text-decoration:none;font-size:15.5px;font-weight:500}
+.menu a i{color:#e0a15e;font-size:14px}
+.menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.1);color:#fff;outline:none}
+.menu a:focus-visible{box-shadow:0 0 0 2px #e0a15e}
+.menu-btn{display:none;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.menu-btn:focus-visible{outline:2px solid #e0a15e}
+@media(max-width:860px){
+  .menu-btn{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;background:var(--brew);padding:8px max(5vw,16px) 16px;border-top:1px solid rgba(255,255,255,.1)}
+  .menu.open{display:flex}
+}
 
 /* 표지 */
-.cover{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#0b0d12 url(images/exoplanet.jpg) center 30%/cover}
-.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.15) 0%,rgba(5,6,10,.35) 45%,rgba(5,6,10,.88) 100%)}
-.cover .wrap{position:relative;width:100%}
-.cover .kicker{display:inline-flex;gap:8px;align-items:center;font-size:15px;opacity:.9;margin-bottom:14px}
-.cover h1{font-size:clamp(34px,6vw,64px);max-width:16ch}
-.cover p{font-size:clamp(16px,1.6vw,19px);max-width:46ch;opacity:.92;margin:18px 0 0}
-.cover small{display:block;margin-top:26px;font-size:13px;opacity:.7}
+.hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;color:#fff;background:#1a100b url(images/coffee/beans.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,.1),rgba(20,10,5,.45) 50%,rgba(20,10,5,.9))}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(36px,6.4vw,68px);font-weight:900;max-width:14ch}
+.hero p{font-size:clamp(16px,1.7vw,19px);max-width:44ch;margin:18px 0 26px;opacity:.92}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#e0a15e;color:#1a100b;font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
-/* 목차 */
-nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.toc .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
-nav.toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
-nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);outline:none}
-nav.toc a:focus-visible{box-shadow:0 0 0 2px var(--ac)}
-nav.toc i{color:var(--ac)}
-@media(max-width:900px){nav.toc{position:static}}
+/* 필터 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--brew);border-color:var(--brew);color:#fff}
+:root[data-theme=dark] .filters button[aria-pressed=true]{background:#e0a15e;border-color:#e0a15e;color:#1a100b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .filters button[aria-pressed=true]{background:#e0a15e;border-color:#e0a15e;color:#1a100b}}
+.filters button:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
 
-/* 논문 펼침면 */
-.paper{border-bottom:1px solid var(--line)}
-.paper .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.paper:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.paper:nth-of-type(even) figure{order:2}
-.field{display:inline-flex;align-items:center;gap:8px;color:var(--ac);font-weight:600;font-size:15px;margin-bottom:12px}
-.paper h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:16px}
-.lede{font-size:18px;color:var(--ink);margin:0 0 20px}
-.paper h3{font-size:18px;margin:26px 0 8px;display:flex;gap:10px;align-items:center}
-.paper h3 i{color:var(--soft);font-size:15px;width:18px;text-align:center}
-.paper p,.paper li{max-width:66ch}
-.paper ul{padding-left:1.2em;margin:8px 0}
-figure{margin:0;position:sticky;top:84px}
-@media(max-width:900px){figure{position:static}}
-figure img,figure svg{display:block;width:100%;height:auto;border-radius:6px;background:#0b0d12}
-figcaption{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.55}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:22px 0}
-.nums div{background:var(--bg);padding:14px 16px}
-.nums b{display:block;font-family:"Noto Serif KR",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.1;white-space:nowrap}
-.nums span{font-size:13.5px;color:var(--soft)}
-.note{display:flex;gap:12px;background:var(--panel);border-radius:6px;padding:14px 16px;font-size:15px;margin-top:22px}
-.note i{color:var(--soft);margin-top:5px}
-.cite{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
-.cite a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
-@media(max-width:760px){
-  .paper .wrap,.paper:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1fr)}
-  .paper:nth-of-type(even) figure{order:0}
-}
-@media(max-width:480px){.nums{grid-template-columns:minmax(0,1fr)}}
+/* 음료 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.card{background:var(--panel);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:21px;font-weight:900;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card h3 small{font-size:13px;font-weight:500;color:var(--soft)}
+.card p{margin:0;font-size:15px}
+.cup{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.cup span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.legend-row{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft)}
+.legend-row i{font-size:9px;margin-right:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
 
-/* 출처 */
-.refs h2{font-size:clamp(26px,3vw,36px);margin-bottom:18px}
-.refs ol{padding-left:1.3em;max-width:90ch}
-.refs li{margin-bottom:12px}
-.refs table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px}
-.refs th,.refs td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.refs th{font-weight:600;color:var(--soft)}
-footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--soft);text-align:center}
+/* 맛 특징 */
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-bottom:34px}
+.attr{border-top:3px solid var(--crema);padding-top:14px}
+.attr h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.attr h3 i{color:var(--crema)}
+.attr p{margin:0;font-size:15px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+thead th{font-size:13.5px;color:var(--soft);font-weight:500}
+tbody th{font-weight:700;white-space:nowrap}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots b{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--crema)}
+.fine{font-size:13.5px;color:var(--soft);margin-top:12px}
+
+/* 원산지·로스팅 */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.split figure{margin:0}
+.split figure img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.origins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.origin{background:var(--panel);border-radius:12px;padding:16px}
+.origin h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.origin h3 i{color:var(--crema);font-size:15px}
+.origin p{margin:0;font-size:15px}
+.origin .notes{font-size:13.5px;color:var(--soft);margin-top:6px}
+.roast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.roast div{border-radius:12px;padding:18px;color:#fff}
+.roast h3{font-size:19px;margin-bottom:6px}
+.roast p{margin:0;font-size:15px;opacity:.92}
+.r1{background:#a8703f}.r2{background:#6f4024}.r3{background:#2e1a10}
+.tip{display:flex;gap:12px;background:var(--panel);border-radius:12px;padding:16px;margin-top:18px;font-size:15px}
+.tip i{color:var(--crema);margin-top:5px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.origins{grid-template-columns:minmax(0,1fr)}.roast{grid-template-columns:minmax(0,1fr)}}
+
+.alt{background:var(--panel)}
+.alt .origin,.alt .tip{background:var(--bg)}
+footer{background:var(--brew);color:#cdbfb2;padding:28px max(5vw,16px);font-size:13.5px;text-align:center}
+.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header class="cover band" role="img" aria-label="제임스 웹 우주망원경이 촬영한 독수리 성운 창조의 기둥">
+<header class="topbar">
   <div class="wrap">
-    <div class="kicker"><i class="fa-solid fa-book-open" aria-hidden="true"></i> 2026년 논문 특집</div>
-    <h1>올해 과학이 새로 알아낸 네 가지</h1>
-    <p>Nature와 NEJM에 실린 2026년 논문 네 편을 골라, 무엇을 했고 무엇을 찾았으며 왜 중요한지 쉬운 말로 풀었습니다.</p>
-    <small>배경 사진: 제임스 웹 우주망원경(JWST)이 찍은 독수리 성운 '창조의 기둥'. NASA, ESA, CSA, STScI</small>
+    <a class="brand" href="#home"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i>커피 한 잔 안내서</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    <ul class="menu" id="menu">
+      <li><a href="#home"><i class="fa-solid fa-house" aria-hidden="true"></i>홈</a></li>
+      <li><a href="#types"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i>커피 종류</a></li>
+      <li><a href="#taste"><i class="fa-solid fa-sliders" aria-hidden="true"></i>맛의 특징</a></li>
+      <li><a href="#origin"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i>원산지</a></li>
+      <li><a href="#roast"><i class="fa-solid fa-fire" aria-hidden="true"></i>로스팅</a></li>
+      <li><a href="#credits"><i class="fa-solid fa-camera" aria-hidden="true"></i>이미지 출처</a></li>
+    </ul>
   </div>
 </header>
 
-<nav class="toc" aria-label="논문 목차">
-  <div class="scroll">
-    <a href="#lrd"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i>작은 빨간 점의 정체</a>
-    <a href="#flip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>별빛을 지우는 디지털 쌍둥이</a>
-    <a href="#lares"><i class="fa-solid fa-satellite" aria-hidden="true"></i>지구가 끌고 도는 시공간</a>
-    <a href="#crispr"><i class="fa-solid fa-dna" aria-hidden="true"></i>주사 한 번으로 콜레스테롤 절반</a>
-    <a href="#sources"><i class="fa-solid fa-list" aria-hidden="true"></i>출처</a>
+<section class="hero band" id="home" role="img" aria-label="갓 볶은 커피 원두">
+  <div class="wrap">
+    <h1>같은 원두, 전혀 다른 한 잔</h1>
+    <p>에스프레소에 물을 더하면 아메리카노, 우유를 더하면 라테가 됩니다. 대표 커피 여덟 가지의 구성과 맛, 그리고 맛을 좌우하는 원산지와 로스팅까지 한눈에 정리했습니다.</p>
+    <a class="cta" href="#types"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>커피 종류 보기</a>
   </div>
-</nav>
+</section>
 
 <main>
-<!-- 1. Little red dots -->
-<section class="paper band" id="lrd">
+<section class="band" id="types">
   <div class="wrap">
+    <h2 class="sec-h"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i>커피 종류</h2>
+    <p class="sec-p">카드의 띠는 잔 속 재료의 대략적인 비율입니다. 매장과 잔 크기에 따라 달라질 수 있습니다.</p>
+    <div class="filters" role="group" aria-label="커피 종류 거르기">
+      <button type="button" data-f="all" aria-pressed="true"><i class="fa-solid fa-border-all" aria-hidden="true"></i>전체</button>
+      <button type="button" data-f="black" aria-pressed="false"><i class="fa-solid fa-droplet" aria-hidden="true"></i>블랙 커피</button>
+      <button type="button" data-f="milk" aria-pressed="false"><i class="fa-solid fa-cow" aria-hidden="true"></i>우유 커피</button>
+      <button type="button" data-f="cold" aria-pressed="false"><i class="fa-solid fa-snowflake" aria-hidden="true"></i>차갑게 마시는 커피</button>
+    </div>
+    <div class="legend-row" style="margin-bottom:18px">
+      <span><i class="fa-solid fa-circle" style="color:var(--c-esp)"></i>에스프레소·커피</span>
+      <span><i class="fa-solid fa-circle" style="color:var(--c-water)"></i>물</span>
+      <span><i class="fa-solid fa-circle" style="color:var(--c-ice)"></i>얼음·찬물</span>
+      <span><i class="fa-solid fa-circle" style="color:var(--c-milk)"></i>스팀 우유</span>
+      <span><i class="fa-solid fa-circle" style="color:#d9cbb8"></i>우유 거품</span>
+      <span><i class="fa-solid fa-circle" style="color:var(--c-choc)"></i>초콜릿</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="taste">
+  <div class="wrap">
+    <h2 class="sec-h"><i class="fa-solid fa-sliders" aria-hidden="true"></i>맛의 특징</h2>
+    <p class="sec-p">커피 맛은 보통 다섯 가지 기준으로 이야기합니다. 기준을 알면 메뉴를 고르거나 원두를 살 때 원하는 맛을 찾기 쉬워집니다.</p>
+    <div class="attrs">
+      <div class="attr"><h3><i class="fa-solid fa-lemon" aria-hidden="true"></i>산미</h3><p>입안이 상큼해지는 신맛. 과일, 시트러스처럼 느껴지며 약하게 볶은 원두일수록 또렷합니다.</p></div>
+      <div class="attr"><h3><i class="fa-solid fa-cookie" aria-hidden="true"></i>단맛</h3><p>캐러멜, 꿀, 잘 익은 과일 같은 단맛. 원두의 당분이 볶이며 생기고, 우유와 시럽이 더해 주기도 합니다.</p></div>
+      <div class="attr"><h3><i class="fa-solid fa-scale-unbalanced" aria-hidden="true"></i>쓴맛</h3><p>다크 초콜릿, 탄 설탕 같은 맛. 오래 볶거나 진하게 추출할수록 강해집니다.</p></div>
+      <div class="attr"><h3><i class="fa-solid fa-weight-hanging" aria-hidden="true"></i>바디</h3><p>입안에서 느끼는 무게감과 질감. 물처럼 가벼운지, 우유처럼 묵직하고 부드러운지를 말합니다.</p></div>
+      <div class="attr"><h3><i class="fa-solid fa-wind" aria-hidden="true"></i>향</h3><p>꽃, 견과, 초콜릿, 흙 같은 향. 맛의 상당 부분은 사실 코로 느끼는 향에서 옵니다.</p></div>
+    </div>
+    <div class="scroll">
+      <table class="stack" id="tasteTable">
+        <thead><tr><th>커피</th><th>산미</th><th>단맛</th><th>쓴맛</th><th>바디</th><th>이런 분께</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fine">점수(5점 만점)는 일반적인 경향을 나타낸 참고값입니다. 같은 메뉴도 원두와 로스팅, 추출 방법에 따라 크게 달라집니다.</p>
+  </div>
+</section>
+
+<section class="band" id="origin">
+  <div class="wrap split">
     <figure>
-      <img src="images/black-hole.jpg" alt="젊은 은하 중심에서 원반 모양 가스를 빨아들이는 초기 초대질량 블랙홀 상상도" width="1280" height="960">
-      <figcaption>초기 우주의 젊은 초대질량 블랙홀 상상도. 논문 속 '작은 빨간 점'은 이런 블랙홀이 두꺼운 가스 고치에 싸인 모습으로 해석됩니다. 그림: NASA/JPL-Caltech</figcaption>
+      <img src="images/coffee/cherries.jpg" alt="나무에 달린 초록색과 붉은색 커피 열매" width="1280" height="960" loading="lazy">
+      <figcaption>커피나무 열매(커피 체리). 이 열매의 씨앗이 우리가 아는 커피콩입니다. 코스타리카 타라수 지역.</figcaption>
     </figure>
     <div>
-      <div class="field"><i class="fa-solid fa-star" aria-hidden="true"></i>천문학 · Nature, 2026년 1월</div>
-      <h2>작은 빨간 점은 가스 고치에 싸인 아기 블랙홀이다</h2>
-      <p class="lede">JWST가 초기 우주에서 무더기로 찾아낸 정체불명의 '작은 빨간 점(little red dots)'을 두고, 코펜하겐 대학 연구진은 이것이 생각보다 훨씬 가벼운 젊은 블랙홀이라는 해석을 내놓았습니다.</p>
-
-      <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>무엇이 수수께끼였나</h3>
-      <p>작은 빨간 점은 빅뱅 후 수억 년 무렵의 하늘에서 보이는 작고 붉은 천체입니다. 스펙트럼의 넓은 수소 방출선을 보면 거대한 블랙홀이 있는 것 같은데, 그런 블랙홀이라면 당연히 나와야 할 X선과 전파가 거의 보이지 않았습니다. 질량을 그대로 계산하면 초기 우주에 있기에는 지나치게 무거운 블랙홀이 되는 것도 문제였습니다.</p>
-
-      <h3><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>연구진이 찾은 답</h3>
-      <p>연구진은 방출선을 자세히 분석해, 넓게 퍼진 선의 대부분이 블랙홀 주변 가스의 빠른 운동 때문이 아니라 빛이 촘촘한 이온화 가스 속에서 전자에 계속 부딪히며(산란) 번진 결과라고 보았습니다. 번짐을 걷어낸 좁은 선 중심으로 질량을 다시 재자 값이 크게 줄었습니다.</p>
-      <div class="nums">
-        <div><b>10<sup>5</sup>–10<sup>7</sup></b><span>다시 잰 블랙홀 질량(태양 질량)</span></div>
-        <div><b>약 100배</b><span>기존 추정보다 가벼워진 정도</span></div>
-        <div><b>에딩턴 한계</b><span>근처의 빠른 속도로 성장 중</span></div>
-      </div>
-      <p>두꺼운 가스 고치가 블랙홀을 감싸고 빛을 다시 내보내기 때문에 광학 스펙트럼이 붉게 보이고, X선과 전파는 고치에 막혀 약하게 나온다는 설명입니다. 하나의 그림으로 여러 관측 특징을 동시에 설명한다는 점이 이 논문의 힘입니다.</p>
-
-      <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>왜 중요한가</h3>
-      <p>초기 우주에 '너무 무거운' 블랙홀이 있다는 긴장이 풀리고, 초대질량 블랙홀이 가벼운 씨앗에서 빠르게 자라는 단계를 직접 보고 있을 가능성이 열립니다. 같은 해 8월 Nature에는 빅뱅 후 약 6억 6천만 년 시점의, 가스에 둘러싸인 '블랙홀 별' 후보를 보고한 논문(Naidu 외)도 실려 이 해석에 힘을 보탰습니다.</p>
-
-      <div class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>작은 빨간 점의 정체는 아직 논쟁 중입니다. 이 논문은 유력한 해석 하나를 제시한 것이며, 다른 연구진은 다른 모형을 내놓고 있습니다.</span></div>
-
-      <div class="cite">Rusakov, V., Watson, D., Nikopoulos, G. P. 외. "Little red dots as young supermassive black holes in dense ionized cocoons." <i>Nature</i> 649, 574–579 (2026).<br>
-      <a href="https://doi.org/10.1038/s41586-025-09900-4" target="_blank" rel="noopener">doi:10.1038/s41586-025-09900-4 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+      <h2 class="sec-h"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i>원산지별 맛</h2>
+      <p class="sec-p">커피는 적도 부근 '커피 벨트'에서 자랍니다. 고도, 기후, 품종, 가공 방식에 따라 산지마다 뚜렷한 개성이 생깁니다.</p>
+      <div class="origins" id="origins"></div>
     </div>
   </div>
 </section>
 
-<!-- 2. FLIP -->
-<section class="paper band" id="flip">
-  <div class="wrap">
-    <figure>
-      <svg viewBox="0 0 640 400" role="img" aria-labelledby="flipT">
-        <title id="flipT">FLIP 원리: 망원경의 디지털 쌍둥이로 별빛 번짐을 예측해 빼면 숨어 있던 행성이 드러난다</title>
-        <defs>
-          <radialGradient id="glare" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#ffc56b" stop-opacity=".85"/><stop offset=".6" stop-color="#c8662a" stop-opacity=".35"/><stop offset="1" stop-color="#c8662a" stop-opacity="0"/></radialGradient>
-          <radialGradient id="planet" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9e2ff"/><stop offset="1" stop-color="#8ea2ff" stop-opacity="0"/></radialGradient>
-          <g id="speck"><circle r="5" fill="#ffc56b" opacity=".35"/></g>
-        </defs>
-        <rect width="640" height="400" fill="#0b0d12"/>
-        <!-- 관측 -->
-        <rect x="20" y="40" width="180" height="180" rx="6" fill="#141824"/>
-        <circle cx="110" cy="130" r="80" fill="url(#glare)"/>
-        <use href="#speck" x="150" y="100"/><use href="#speck" x="70" y="165"/><use href="#speck" x="160" y="160"/>
-        <circle cx="152" cy="98" r="6" fill="url(#planet)"/>
-        <!-- 모델 -->
-        <rect x="230" y="40" width="180" height="180" rx="6" fill="#141824"/>
-        <circle cx="320" cy="130" r="80" fill="url(#glare)"/>
-        <use href="#speck" x="360" y="100"/><use href="#speck" x="280" y="165"/><use href="#speck" x="370" y="160"/>
-        <!-- 결과 -->
-        <rect x="440" y="40" width="180" height="180" rx="6" fill="#141824"/>
-        <circle cx="530" cy="130" r="5" fill="#2a2f3d"/>
-        <circle cx="572" cy="98" r="16" fill="url(#planet)"/>
-        <circle cx="572" cy="98" r="24" fill="none" stroke="#8ea2ff" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <!-- 기호 -->
-        <text x="215" y="137" fill="#e9eaee" font-size="26" text-anchor="middle" font-family="sans-serif">−</text>
-        <text x="425" y="137" fill="#e9eaee" font-size="26" text-anchor="middle" font-family="sans-serif">=</text>
-        <!-- 라벨 -->
-        <g fill="#e9eaee" font-family="IBM Plex Sans KR, sans-serif" font-size="15" text-anchor="middle">
-          <text x="110" y="250">실제 관측 영상</text>
-          <text x="320" y="250">디지털 쌍둥이의 예측</text>
-          <text x="530" y="250">빼고 남은 행성</text>
-        </g>
-        <g fill="#a3a8b4" font-family="IBM Plex Sans KR, sans-serif" font-size="13" text-anchor="middle">
-          <text x="110" y="272">별빛 번짐에 행성이 묻힘</text>
-          <text x="320" y="272">거울·광학계를 물리로 재현</text>
-          <text x="530" y="272">51 Eridani b, 4.3μm</text>
-        </g>
-        <!-- 최적화 화살표 -->
-        <path d="M320 300 C 320 350, 110 350, 110 300" fill="none" stroke="#8ea2ff" stroke-width="1.5" marker-end="url(#arr)"/>
-        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ea2ff"/></marker></defs>
-        <text x="215" y="372" fill="#8ea2ff" font-family="IBM Plex Sans KR, sans-serif" font-size="13" text-anchor="middle">자동 미분으로 수백만 개 변수를 관측에 맞춤</text>
-      </svg>
-      <figcaption>FLIP의 원리를 단순화한 도해. 망원경 광학계를 물리 법칙대로 흉내 낸 모형이 별빛 번짐을 예측하고, 그 예측을 관측에서 빼면 행성의 빛만 남습니다. 그림: 이 페이지에서 직접 제작</figcaption>
-    </figure>
+<section class="band alt" id="roast">
+  <div class="wrap split">
     <div>
-      <div class="field"><i class="fa-solid fa-globe" aria-hidden="true"></i>천문학 · Nature, 2026년 11월</div>
-      <h2>망원경의 디지털 쌍둥이가 별빛 속 행성을 찾아냈다</h2>
-      <p class="lede">노스웨스턴·칼텍·MIT·STScI 공동 연구진은 2년 전 JWST 관측 자료를 새 방법으로 다시 처리해, 기존 처리로는 보이지 않던 거대 행성의 빛을 찾아냈습니다.</p>
-
-      <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>무엇이 어려웠나</h3>
-      <p>행성을 직접 촬영하려면 수백만 배 밝은 별빛을 지워야 합니다. 그런데 망원경은 아주 미세하게 흔들리고 변형되기 때문에, 별빛이 번진 무늬도 매번 조금씩 달라집니다. 기존 방법은 이 변화를 통계적으로 빼는데, 그 한계 아래에 있는 어두운 행성은 남은 번짐과 구별할 수 없었습니다. 논문 제목의 '망원경 안정성 한계'가 바로 이 벽입니다.</p>
-
-      <h3><i class="fa-solid fa-gears" aria-hidden="true"></i>FLIP이라는 방법</h3>
-      <ul>
-        <li>JWST 광학계를 물리 법칙에 따라 그대로 재현한 <b>디지털 쌍둥이</b>를 만듭니다.</li>
-        <li>딥러닝에서 쓰는 <b>자동 미분(autodiff)</b>으로 모형의 변수 수백만 개를 실제 관측에 맞게 조정합니다.</li>
-        <li>맞춰진 모형이 예측한 별빛을 관측에서 빼면 행성 신호가 남습니다.</li>
-      </ul>
-      <div class="nums">
-        <div><b>2–15배</b><span>기존 방법보다 높아진 감도</span></div>
-        <div><b>4.3μm</b><span>51 Eridani b를 처음 검출한 파장</span></div>
-        <div><b>3개</b><span>다시 분석한 별(HIP 65426, 51 Eri, TYC 5899)</span></div>
+      <h2 class="sec-h"><i class="fa-solid fa-fire" aria-hidden="true"></i>로스팅과 분쇄</h2>
+      <p class="sec-p">생두는 원래 풀 냄새가 나는 연두색 씨앗입니다. 볶는 정도에 따라 산미와 쓴맛의 균형이 바뀝니다.</p>
+      <div class="roast">
+        <div class="r1"><h3>약배전</h3><p>산미와 꽃·과일 향이 살아 있습니다. 원산지 개성이 잘 드러나 핸드 드립에 자주 씁니다.</p></div>
+        <div class="r2"><h3>중배전</h3><p>산미와 단맛, 쓴맛이 고르게 어울립니다. 캐러멜과 견과 향이 납니다.</p></div>
+        <div class="r3"><h3>강배전</h3><p>쓴맛과 묵직한 바디, 스모키한 향이 강합니다. 우유와 잘 어울려 라테용으로 좋습니다.</p></div>
       </div>
-
-      <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>왜 중요한가</h3>
-      <p>4.3μm는 이산화탄소가 빛을 흡수하는 파장이라, 이 파장에서 행성이 보이면 대기 성분을 연구할 길이 열립니다. 무엇보다 새 망원경 없이 <b>이미 있는 자료</b>에서 더 많은 것을 뽑아낼 수 있음을 보여 주었고, 앞으로 계획된 행성 촬영 임무에도 같은 접근을 쓸 수 있습니다.</p>
-
-      <div class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>51 Eridani b는 2015년 지상 망원경(제미니 행성 촬영기)으로 이미 발견된 행성입니다. 새로 발견한 것은 행성 자체가 아니라, 이전에는 구별되지 않던 파장에서 그 빛을 처음 잡아낸 것입니다.</span></div>
-
-      <div class="cite">Ferrer-Chavez, R. 외. "Imaging exoplanets below the telescope stability limit." <i>Nature</i> (2026). 프리프린트 arXiv:2611.13257.<br>
-      <a href="https://arxiv.org/abs/2611.13257" target="_blank" rel="noopener">arXiv:2611.13257 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+      <div class="tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span><b>분쇄 굵기도 맛을 바꿉니다.</b> 에스프레소는 밀가루처럼 곱게, 핸드 드립은 설탕 정도로, 콜드 브루는 굵은 소금 정도로 갑니다. 너무 곱게 갈면 쓰고 텁텁해지고, 너무 굵으면 밍밍하고 시큼해집니다.</span></div>
     </div>
+    <figure>
+      <img src="images/coffee/grinder.jpg" alt="원두가 담긴 수동 커피 그라인더" width="1280" height="1922" loading="lazy" style="aspect-ratio:3/4">
+      <figcaption>원두를 가는 수동 그라인더. 마시기 직전에 갈수록 향이 오래 남습니다.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- 3. LARES-2 -->
-<section class="paper band" id="lares">
+<section class="band" id="credits">
   <div class="wrap">
-    <figure>
-      <img src="images/lageos-deploy.jpg" alt="우주왕복선 화물칸에서 LAGEOS-II 위성이 발사 장치에 실려 우주로 나가는 모습" width="1280" height="1223" loading="lazy">
-      <figcaption>1992년 우주왕복선 STS-52 임무에서 레이저 측지 위성 LAGEOS-II를 내보내는 장면. LAGEOS 계열 위성은 이번 측정에서 LARES-2와 짝을 이뤘습니다. 사진: NASA</figcaption>
-    </figure>
-    <div>
-      <div class="field"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i>물리학 · Nature, 2026년 7월</div>
-      <h2>지구가 시공간을 끌고 돈다는 것을 0.1% 정밀도로 쟀다</h2>
-      <p class="lede">아인슈타인의 일반상대성이론은 자전하는 물체가 주변 시공간을 함께 끌고 돈다고 예측합니다. 이를 '틀 끌림(frame-dragging)'이라 하는데, 이탈리아 연구진이 레이저 위성으로 지금까지 가장 정밀하게 측정했습니다.</p>
-
-      <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>무엇을 쟀나</h3>
-      <p>지구 주위를 도는 위성의 궤도면은 틀 끌림 때문에 지구 자전 방향으로 아주 조금씩 돌아갑니다. 문제는 지구가 완전한 구가 아니라 적도가 불룩해서, 그 효과가 궤도면을 훨씬 크게 돌린다는 점입니다. 연구진은 2022년 발사한 LARES-2를 기존 LAGEOS 위성과 거의 반대 기울기의 궤도에 올려, 두 위성의 움직임을 더하면 지구 모양의 효과는 상쇄되고 틀 끌림만 남도록 설계했습니다.</p>
-
-      <h3><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>측정 방법과 결과</h3>
-      <p>지상 관측소에서 위성 표면의 반사경으로 레이저를 쏘고 돌아오는 시간을 재어 위성의 위치를 밀리미터 수준으로 추적했습니다.</p>
-      <div class="nums">
-        <div><b>약 20만 회</b><span>두 위성의 레이저 거리 측정</span></div>
-        <div><b>1,050일</b><span>2022년 7월–2025년 6월 관측</span></div>
-        <div><b>약 1/1000</b><span>측정 불확도, 기존보다 10배 이상 개선</span></div>
-      </div>
-      <p>측정값은 일반상대성이론의 예측과 일치했습니다. 가장 까다로운 오차 요인은 달과 태양이 일으키는 지구 조석이었는데, 그중 하나의 주기가 관측 기간과 비슷한 약 1,050일이라 상대론 효과를 가릴 수 있었습니다.</p>
-
-      <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>왜 중요한가</h3>
-      <p>일반상대성이론을 대신하려는 여러 중력 이론은 다른 효과는 같게 예측하면서도 틀 끌림의 크기는 다르게 예측합니다. 정밀도가 높아질수록 그런 이론들이 설 자리가 좁아집니다. 같은 위성 자료는 지구 중력장과 해수면 변화 연구에도 쓰입니다.</p>
-
-      <div class="cite">Ciufolini, I. 외. "LARES-2 satellite measures frame-dragging effect around the Earth." <i>Nature</i> 655, 332–335 (2026).<br>
-      <a href="https://doi.org/10.1038/s41586-026-10715-0" target="_blank" rel="noopener">doi:10.1038/s41586-026-10715-0 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. CRISPR CTX310 -->
-<section class="paper band" id="crispr">
-  <div class="wrap">
-    <figure>
-      <svg viewBox="0 0 640 420" role="img" aria-labelledby="crT">
-        <title id="crT">CTX310 작동 과정: 지질 나노입자가 간세포로 Cas9과 가이드 RNA를 전달하고, ANGPTL3 유전자를 잘라 기능을 끄면 혈중 LDL과 중성지방이 내려간다</title>
-        <rect width="640" height="420" fill="#0b0d12"/>
-        <!-- 1 LNP -->
-        <circle cx="100" cy="130" r="54" fill="#1c2232" stroke="#8ea2ff" stroke-width="2"/>
-        <g fill="#8ea2ff"><circle cx="82" cy="112" r="7"/><circle cx="112" cy="104" r="5"/><circle cx="118" cy="140" r="8"/><circle cx="88" cy="150" r="5"/></g>
-        <path d="M70 130 q10 -12 20 0 t20 0" stroke="#ffc56b" stroke-width="3" fill="none"/>
-        <!-- arrow -->
-        <path d="M170 130 H222" stroke="#5a5f6b" stroke-width="2" marker-end="url(#a2)"/>
-        <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a5f6b"/></marker></defs>
-        <!-- 2 liver cell + DNA cut -->
-        <rect x="236" y="62" width="168" height="136" rx="28" fill="#1a1f2b" stroke="#3a4152"/>
-        <circle cx="320" cy="130" r="46" fill="#232a3a"/>
-        <g stroke-width="4" fill="none">
-          <path d="M282 112 C 296 98, 306 98, 314 112" stroke="#d9e2ff"/>
-          <path d="M282 148 C 296 162, 306 162, 314 148" stroke="#d9e2ff"/>
-          <path d="M326 112 C 334 126, 344 126, 358 112" stroke="#d9e2ff"/>
-          <path d="M326 148 C 334 134, 344 134, 358 148" stroke="#d9e2ff"/>
-        </g>
-        <path d="M320 92 V168" stroke="#ff6b6b" stroke-width="2.5" stroke-dasharray="5 4"/>
-        <!-- arrow -->
-        <path d="M418 130 H470" stroke="#5a5f6b" stroke-width="2" marker-end="url(#a2)"/>
-        <!-- 3 blood: lower lipids -->
-        <g>
-          <rect x="486" y="70" width="40" height="120" rx="4" fill="#232a3a"/>
-          <rect x="486" y="70" width="40" height="120" rx="4" fill="#5a5f6b" opacity=".5"/>
-          <rect x="546" y="127" width="40" height="63" rx="4" fill="#8ea2ff"/>
-          <rect x="546" y="70" width="40" height="120" rx="4" fill="none" stroke="#3a4152"/>
-        </g>
-        <!-- labels -->
-        <g fill="#e9eaee" font-family="IBM Plex Sans KR, sans-serif" font-size="15" text-anchor="middle">
-          <text x="100" y="230">지질 나노입자</text>
-          <text x="320" y="230">간세포에서 유전자 절단</text>
-          <text x="536" y="230">혈중 LDL 감소</text>
-        </g>
-        <g fill="#a3a8b4" font-family="IBM Plex Sans KR, sans-serif" font-size="13" text-anchor="middle">
-          <text x="100" y="252">Cas9 mRNA + 가이드 RNA</text>
-          <text x="320" y="252">ANGPTL3 기능 꺼짐</text>
-          <text x="506" y="210">투여 전</text>
-          <text x="566" y="210">1년 후</text>
-          <text x="536" y="252">최고 용량 약 −52.5%</text>
-        </g>
-        <!-- timeline -->
-        <path d="M60 320 H580" stroke="#3a4152" stroke-width="2"/>
-        <g fill="#8ea2ff"><circle cx="60" cy="320" r="6"/><circle cx="580" cy="320" r="6"/></g>
-        <g fill="#e9eaee" font-family="IBM Plex Sans KR, sans-serif" font-size="14">
-          <text x="60" y="350" text-anchor="start">정맥 주사 1회</text>
-          <text x="580" y="350" text-anchor="end">12개월 뒤에도 효과 유지</text>
-        </g>
-        <text x="320" y="390" fill="#a3a8b4" font-family="IBM Plex Sans KR, sans-serif" font-size="13" text-anchor="middle">매일 먹는 약 대신 한 번의 유전자 편집</text>
-      </svg>
-      <figcaption>CTX310이 작동하는 과정을 단순화한 도해. 막대 높이는 최고 용량군의 LDL 감소율(약 52.5%)을 대략 나타낸 것입니다. 그림: 이 페이지에서 직접 제작</figcaption>
-    </figure>
-    <div>
-      <div class="field"><i class="fa-solid fa-dna" aria-hidden="true"></i>의학 · NEJM, 2026년 8월</div>
-      <h2>CRISPR 주사 한 번으로 나쁜 콜레스테롤이 1년간 절반 가까이 줄었다</h2>
-      <p class="lede">클리블랜드 클리닉 등이 참여한 최초 인체 임상시험에서, 간의 ANGPTL3 유전자를 CRISPR-Cas9으로 꺼 버리는 치료제 CTX310이 1년 뒤에도 효과를 유지했습니다.</p>
-
-      <h3><i class="fa-solid fa-circle-question" aria-hidden="true"></i>왜 ANGPTL3인가</h3>
-      <p>ANGPTL3는 간에서 만들어지는 단백질로, 혈액 속 지방을 분해하는 효소를 억제합니다. 태어날 때부터 이 유전자가 작동하지 않는 사람은 LDL 콜레스테롤과 중성지방이 평생 낮고 심혈관질환 위험도 낮다는 사실이 알려져 있습니다. 그렇다면 유전자 편집으로 같은 상태를 만들 수 있지 않을까 하는 것이 출발점입니다.</p>
-
-      <h3><i class="fa-solid fa-syringe" aria-hidden="true"></i>어떻게 했나</h3>
-      <ul>
-        <li>Cas9을 만드는 mRNA와 가이드 RNA를 <b>지질 나노입자</b>에 담아 정맥으로 한 번 주사합니다.</li>
-        <li>나노입자는 주로 간으로 가고, 간세포 안에서 Cas9이 ANGPTL3 유전자를 잘라 기능을 멈춥니다.</li>
-        <li>1상 시험에서 15명의 환자를 여러 용량군으로 나누어 12개월 동안 추적했습니다.</li>
-      </ul>
-      <div class="nums">
-        <div><b>−52.5%</b><span>최고 용량군 LDL 콜레스테롤(12개월)</span></div>
-        <div><b>−47.8%</b><span>최고 용량군 중성지방(12개월)</span></div>
-        <div><b>0건</b><span>치료 관련 중대한 이상 반응</span></div>
-      </div>
-
-      <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>왜 중요한가</h3>
-      <p>지금의 고지혈증 치료는 약을 매일, 혹은 정기적으로 맞아야 합니다. 한 번의 편집으로 효과가 오래 유지된다면 복약을 잊거나 중단해서 생기는 문제를 크게 줄일 수 있습니다. 2개월 시점에 보고된 효과가 1년까지 이어졌다는 점이 이번 논문의 핵심입니다.</p>
-
-      <div class="note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>15명 규모의 1상 시험으로, 안전성과 용량을 확인하는 단계입니다. 실제 심장질환 예방 효과와 장기 안전성은 더 큰 후속 시험에서 확인해야 합니다. 이 페이지의 수치는 학회 발표에 맞춰 공개된 병원·회사 자료를 따랐습니다.</span></div>
-
-      <div class="cite">"Durability of CRISPR-Cas9 Gene Editing Targeting ANGPTL3 with CTX310." <i>New England Journal of Medicine</i> (2026). ESC Congress 2026 발표.<br>
-      <a href="https://newsroom.clevelandclinic.org/2026/08/28/cleveland-clinic-first-in-human-trial-of-crispr-gene-editing-therapy-shown-to-safely-and-continuously-lower-cholesterol-and-triglycerides-after-one-year" target="_blank" rel="noopener">클리블랜드 클리닉 발표 자료 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+    <h2 class="sec-h"><i class="fa-solid fa-camera" aria-hidden="true"></i>이미지 출처</h2>
+    <p class="sec-p">모든 사진은 위키미디어 공용(Wikimedia Commons)에서 받은 자유 이용 이미지입니다.</p>
+    <div class="scroll">
+      <table class="stack" id="creditTable">
+        <thead><tr><th>사진</th><th>작가</th><th>라이선스</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </div>
   </div>
 </section>
 </main>
 
-<section class="refs band" id="sources">
-  <div class="wrap">
-    <h2>참고 논문과 자료</h2>
-    <ol>
-      <li>Rusakov, V. 외. Little red dots as young supermassive black holes in dense ionized cocoons. <i>Nature</i> 649, 574–579 (2026). <a href="https://doi.org/10.1038/s41586-025-09900-4" target="_blank" rel="noopener">doi:10.1038/s41586-025-09900-4</a></li>
-      <li>Naidu, R. 외. A gas-enshrouded and gas-reddened black hole at cosmic dawn. <i>Nature</i> (2026). <a href="https://phys.org/news/2026-08-mirage-miracle-jwst-earliest-black.html" target="_blank" rel="noopener">phys.org 기사</a></li>
-      <li>Ferrer-Chavez, R. 외. Imaging exoplanets below the telescope stability limit. <i>Nature</i> (2026). <a href="https://arxiv.org/abs/2611.13257" target="_blank" rel="noopener">arXiv:2611.13257</a></li>
-      <li>Ciufolini, I. 외. LARES-2 satellite measures frame-dragging effect around the Earth. <i>Nature</i> 655, 332–335 (2026). <a href="https://doi.org/10.1038/s41586-026-10715-0" target="_blank" rel="noopener">doi:10.1038/s41586-026-10715-0</a></li>
-      <li>Durability of CRISPR-Cas9 Gene Editing Targeting ANGPTL3 with CTX310. <i>NEJM</i> (2026). <a href="https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-presents-phase-1a-data-ctx310r-demonstrating" target="_blank" rel="noopener">CRISPR Therapeutics 발표</a>, <a href="https://newsroom.clevelandclinic.org/2026/08/28/cleveland-clinic-first-in-human-trial-of-crispr-gene-editing-therapy-shown-to-safely-and-continuously-lower-cholesterol-and-triglycerides-after-one-year" target="_blank" rel="noopener">클리블랜드 클리닉 발표</a></li>
-    </ol>
+<footer>커피 한 잔 안내서 · 아이콘 Font Awesome Free · 사진 Wikimedia Commons</footer>
 
-    <h2 style="margin-top:40px">이미지 출처</h2>
-    <table class="stack">
-      <thead><tr><th>이미지</th><th>출처</th><th>이용 조건</th></tr></thead>
-      <tbody>
-        <tr><td>표지: 창조의 기둥(JWST NIRCam)</td><td>NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI) · <a href="https://esawebb.org/images/weic2216a/" target="_blank" rel="noopener">ESA/Webb weic2216a</a></td><td>CC BY 4.0</td></tr>
-        <tr><td>초기 초대질량 블랙홀 상상도</td><td>NASA/JPL-Caltech · <a href="https://images.nasa.gov/details/PIA12966" target="_blank" rel="noopener">PIA12966</a></td><td>퍼블릭 도메인(NASA)</td></tr>
-        <tr><td>STS-52 LAGEOS-II 발사</td><td>NASA · <a href="https://images.nasa.gov/details/sts052-80-024" target="_blank" rel="noopener">sts052-80-024</a></td><td>퍼블릭 도메인(NASA)</td></tr>
-        <tr><td>FLIP·CTX310 도해</td><td>이 페이지에서 직접 제작</td><td>자유 이용</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+<script>
+{
+const drinks=[
+ {n:'에스프레소',en:'Espresso',img:'espresso.jpg',alt:'작은 잔에 담긴 크레마가 덮인 에스프레소',cat:['black'],
+  d:'곱게 간 원두에 약 9기압의 뜨거운 물을 25~30초 통과시켜 뽑은 30mL 안팎의 진한 커피. 모든 커피 메뉴의 바탕입니다.',
+  mix:[['에스프레소',100,'esp']],t:['진하고 강렬함','크레마','짧은 여운'],s:[3,2,5,5],who:'커피 본연의 맛을 진하게 느끼고 싶은 분'},
+ {n:'아메리카노',en:'Americano',img:'americano.jpg',alt:'유리잔에 담긴 검은 아메리카노',cat:['black','cold'],
+  d:'에스프레소에 뜨거운 물을 부어 연하게 만든 커피. 얼음을 넣으면 아이스 아메리카노가 됩니다.',
+  mix:[['에스프레소',30,'esp'],['물',70,'water']],t:['깔끔함','가벼운 바디','은은한 쓴맛'],s:[3,1,3,2],who:'하루 종일 부담 없이 마시고 싶은 분'},
+ {n:'카페 라테',en:'Caffè Latte',img:'latte.jpg',alt:'하트 모양 라테 아트가 그려진 카페 라테',cat:['milk','cold'],
+  d:'에스프레소에 데운 우유를 넉넉히 붓고 얇은 거품을 올린 커피. 이탈리아어로 라테는 우유라는 뜻입니다.',
+  mix:[['에스프레소',20,'esp'],['스팀 우유',70,'milk'],['거품',10,'foam']],t:['부드러움','고소함','순한 맛'],s:[1,3,2,4],who:'쓴맛이 부담스러운 분, 커피 입문자'},
+ {n:'카푸치노',en:'Cappuccino',img:'cappuccino.jpg',alt:'두꺼운 우유 거품이 올라간 카푸치노 머그잔',cat:['milk'],
+  d:'에스프레소, 스팀 우유, 우유 거품을 비슷한 비율로 담은 커피. 이름은 카푸친 수도회 수사복의 갈색에서 왔다고 전해집니다.',
+  mix:[['에스프레소',33,'esp'],['스팀 우유',33,'milk'],['거품',34,'foam']],t:['풍성한 거품','가벼운 질감','커피 향 또렷'],s:[2,3,3,3],who:'라테보다 커피 맛이 진한 우유 커피를 원하는 분'},
+ {n:'플랫 화이트',en:'Flat White',img:'flatwhite.jpg',alt:'깃털 무늬 라테 아트가 있는 플랫 화이트',cat:['milk'],
+  d:'호주와 뉴질랜드에서 시작된 커피. 라테보다 작은 잔에 에스프레소를 진하게, 거품은 아주 얇고 매끄럽게 만듭니다.',
+  mix:[['에스프레소',35,'esp'],['스팀 우유',60,'milk'],['',5,'foam']],t:['벨벳 같은 질감','진한 커피 맛','작은 잔'],s:[2,3,3,4],who:'우유 커피지만 커피 맛이 살아 있기를 바라는 분'},
+ {n:'카페 모카',en:'Caffè Mocha',img:'mocha.jpg',alt:'초콜릿 가루가 뿌려진 카페 모카',cat:['milk','cold'],
+  d:'에스프레소에 초콜릿 소스와 스팀 우유를 더한 커피. 흔히 휘핑크림을 올립니다. 이름은 예멘의 커피 무역항 모카에서 왔습니다.',
+  mix:[['에스프레소',25,'esp'],['초콜릿',15,'choc'],['스팀 우유',50,'milk'],['거품',10,'foam']],t:['달콤함','초콜릿 향','디저트 같은 맛'],s:[1,5,2,5],who:'단 음료를 좋아하는 분'},
+ {n:'콜드 브루',en:'Cold Brew',img:'coldbrew.jpg',alt:'얼음과 크림을 넣은 콜드 브루 커피',cat:['black','cold'],
+  d:'굵게 간 원두를 찬물에 12~24시간 담가 천천히 우려낸 커피. 뜨거운 물로 뽑을 때보다 신맛과 쓴맛이 덜 느껴집니다.',
+  mix:[['콜드 브루 원액',40,'esp'],['찬물·얼음',60,'ice']],t:['부드러움','낮은 산미','깔끔한 단맛'],s:[1,3,2,3],who:'신맛이 싫고 시원한 커피를 즐기는 분'},
+ {n:'핸드 드립',en:'Pour Over',img:'pourover.jpg',alt:'드리퍼에 뜨거운 물을 부어 커피를 내리는 모습',cat:['black'],
+  d:'종이 필터를 끼운 드리퍼에 뜨거운 물을 천천히 부어 내리는 방식. 원두의 향과 산미가 깨끗하게 드러납니다.',
+  mix:[['드립 커피',100,'esp']],t:['맑은 맛','과일·꽃 향','원두 개성'],s:[4,3,2,2],who:'원두마다 다른 향을 비교해 보고 싶은 분'}
+];
+const col={esp:'var(--c-esp)',water:'var(--c-water)',milk:'var(--c-milk)',foam:'#d9cbb8',choc:'var(--c-choc)',ice:'var(--c-ice)'};
+const txt={esp:'#fff',water:'#14303f',milk:'#4a3524',foam:'#4a3524',choc:'#fff',ice:'#14303f'};
+const grid=document.getElementById('grid');
+grid.innerHTML=drinks.map((x,i)=>`<article class="card" data-cat="${x.cat.join(' ')}">
+  <img src="images/coffee/${x.img}" alt="${x.alt}" width="1280" height="960" loading="${i<3?'eager':'lazy'}">
+  <div class="body">
+    <h3>${x.n}<small>${x.en}</small></h3>
+    <div class="cup" role="img" aria-label="구성: ${x.mix.map(m=>(m[0]||'거품')+' '+m[1]+'%').join(', ')}">${x.mix.map(m=>`<span style="width:${m[1]}%;background:${col[m[2]]};color:${txt[m[2]]}">${m[1]>=20?m[0]:''}</span>`).join('')}</div>
+    <p>${x.d}</p>
+    <div class="tags">${x.t.map(t=>`<span>${t}</span>`).join('')}</div>
+  </div></article>`).join('');
 
-<footer>이 페이지는 논문 초록과 학술지·기관 발표를 바탕으로 쓴 해설이며, 원문을 대신하지 않습니다. 아이콘: Font Awesome Free.</footer>
+const dots=v=>`<span class="dots" aria-label="5점 중 ${v}점">${[1,2,3,4,5].map(k=>`<b class="${k<=v?'on':''}"></b>`).join('')}</span>`;
+document.querySelector('#tasteTable tbody').innerHTML=drinks.map(x=>`<tr><th scope="row">${x.n}</th>${x.s.map(v=>`<td>${dots(v)}</td>`).join('')}<td>${x.who}</td></tr>`).join('');
+
+const origins=[
+ ['에티오피아','커피의 고향. 재스민 같은 꽃향기와 레몬·베르가못 같은 밝은 산미.','대표 산지: 예가체프, 시다모'],
+ ['케냐','블랙커런트, 자몽처럼 강렬하고 즙이 많은 산미와 와인 같은 여운.','대표 품종: SL28, SL34'],
+ ['콜롬비아','산미·단맛·바디가 고르게 어울리는 균형 잡힌 맛. 캐러멜과 붉은 과일.','연중 수확, 부드러운 마일드 커피'],
+ ['브라질','세계 최대 생산국. 산미가 낮고 견과와 초콜릿 맛이 고소합니다.','블렌드와 에스프레소 베이스로 많이 씀'],
+ ['과테말라','다크 초콜릿과 향신료 향, 사과 같은 산뜻한 산미.','대표 산지: 안티구아, 우에우에테낭고'],
+ ['인도네시아 수마트라','흙과 허브 향, 묵직한 바디, 낮은 산미.','독특한 습식 탈각 가공(길링 바사)']
+];
+document.getElementById('origins').innerHTML=origins.map(o=>`<div class="origin"><h3><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${o[0]}</h3><p>${o[1]}</p><div class="notes">${o[2]}</div></div>`).join('');
+
+const credits=[
+ ['표지: 볶은 원두','MarkSweep','퍼블릭 도메인','Roasted_coffee_beans.jpg'],
+ ['에스프레소','Deerpeter','CC BY-SA 4.0','Espresso_shot_close-up.jpg'],
+ ['아메리카노','Ramon FVelasquez','CC BY-SA 3.0','Caffè_americano_in_the_Philippines.jpg'],
+ ['카페 라테','Londonjackbooks','CC0','Latte_art_heart_Garden_Caffé_Portugal_20190118.jpg'],
+ ['카푸치노','Ioacc1234red','CC BY-SA 4.0','Cappuccino-cup_20230110_104449.jpg'],
+ ['플랫 화이트','GeorgeMichaelFarewell','CC BY-SA 4.0','Flat_white_coffee_with_pretty_feather_pattern.jpg'],
+ ['카페 모카','Ernst Vikne','CC BY-SA 2.0','Mocha_coffee.jpg'],
+ ['콜드 브루','Andy Li','CC0','Maple_Cream_Cold_Brew_-_Trading_Post_Coffee_Roasters_2026-07-16.jpg'],
+ ['핸드 드립','Kim Sanso','CC0','Manual_drip_(pour-over)_coffee.jpg'],
+ ['커피 열매','Tarrazu (en.wikipedia)','퍼블릭 도메인','Coffee-cherries-green-coffee-tarrazu-costa-rica.jpg'],
+ ['수동 그라인더','Sage Ross','CC BY-SA 3.0','Preparation_of_cold_brew_coffee_02.jpg']
+];
+document.querySelector('#creditTable tbody').innerHTML=credits.map(c=>`<tr><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[3])}" target="_blank" rel="noopener">${c[0]}</a></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
+
+const btns=document.querySelectorAll('.filters button');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;
+  btns.forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));
+  grid.querySelectorAll('.card').forEach(c=>{c.hidden=!(f==='all'||c.dataset.cat.split(' ').includes(f))});
+}));
+
+const menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+menuBtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+}
+</script>
 </body>
 </html>
